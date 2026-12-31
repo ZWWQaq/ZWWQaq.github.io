@@ -1,60 +1,72 @@
 const languages = document.querySelector(".languages");
-const turn = document.querySelector(".turn");
+const anthology = document.querySelector(".anthology");
+const turn = anthology.querySelector(".turn");
+const poems = [...anthology.querySelectorAll(".poem")];
 const translations = [...document.querySelectorAll("[data-zh]")].map((element) => ({
   element,
   en: element.textContent,
   "zh-CN": element.dataset.zh,
 }));
+let current = 0;
+
+function describeTurn() {
+  const next = poems[(current + 1) % poems.length].querySelector("h2").textContent;
+  const label = document.documentElement.lang === "en" ? "Next poem" : "换一阕";
+  turn.setAttribute("aria-label", label + " · " + next);
+}
 
 function setLanguage(language) {
   document.documentElement.lang = language;
-  turn.setAttribute("aria-label", language === "en" ? "Next landscape" : "换一幅山水");
   for (const item of translations) item.element.textContent = item[language];
   for (const control of languages.querySelectorAll("button")) {
     control.setAttribute("aria-pressed", control.dataset.lang === language);
   }
+  describeTurn();
 }
 
-languages.hidden = false;
 for (const control of languages.querySelectorAll("button")) {
   control.addEventListener("click", () => setLanguage(control.dataset.lang));
 }
+languages.hidden = false;
 
-const paintings = document.querySelectorAll("#landscapes figure");
-let current = 0;
-function changePainting(step) {
-  paintings[current].inert = true;
-  paintings[current].setAttribute("aria-hidden", "true");
-  current = (current + step + paintings.length) % paintings.length;
-  paintings[current].inert = false;
-  paintings[current].setAttribute("aria-hidden", "false");
+function changePoem(step) {
+  poems[current].inert = true;
+  poems[current].setAttribute("aria-hidden", "true");
+  current = (current + step + poems.length) % poems.length;
+  poems[current].inert = false;
+  poems[current].setAttribute("aria-hidden", "false");
+  turn.style.setProperty("--page", current);
+  describeTurn();
 }
 
-turn.hidden = false;
 turn.addEventListener("keydown", (event) => {
-  if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   event.preventDefault();
-  changePainting(event.key === "ArrowRight" ? 1 : -1);
+  changePoem(event.key === "ArrowRight" ? 1 : -1);
 });
 
-// One gesture turns one page, even if the browser sends a click after a swipe.
+// Keep text selectable, and count a horizontal swipe and its follow-up click only once.
 let start;
 let swiped = false;
-turn.addEventListener("pointerdown", (event) => {
+anthology.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary) return;
   swiped = false;
-  start = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  start = event.pointerType === "mouse" ? null : { x: event.clientX, y: event.clientY };
 });
-turn.addEventListener("pointercancel", () => {
+anthology.addEventListener("pointercancel", () => {
   start = null;
 });
-turn.addEventListener("pointerup", (event) => {
-  if (!start) return;
+anthology.addEventListener("pointerup", (event) => {
+  if (!event.isPrimary || !start) return;
   const dx = event.clientX - start.x;
   const dy = event.clientY - start.y;
   start = null;
   swiped = Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5;
-  if (swiped) changePainting(dx < 0 ? 1 : -1);
+  if (swiped) changePoem(dx < 0 ? 1 : -1);
 });
-turn.addEventListener("click", (event) => {
-  if (!swiped || event.detail === 0) changePainting(1);
+anthology.addEventListener("click", (event) => {
+  if (event.detail && (swiped || (!turn.contains(event.target) && !window.getSelection().isCollapsed))) return;
+  changePoem(1);
 });
+describeTurn();
+turn.hidden = false;
