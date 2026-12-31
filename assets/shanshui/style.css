@@ -1,0 +1,411 @@
+@font-face {
+  font-family: Cormorant;
+  font-weight: 500;
+  font-display: swap;
+  src: url("cormorant-garamond.woff2") format("woff2");
+}
+@font-face {
+  font-family: Garamond;
+  font-display: swap;
+  src: url("eb-garamond.woff2") format("woff2");
+}
+@font-face {
+  font-family: Brush;
+  font-display: swap;
+  src: url("ma-shan-zheng.ttf") format("truetype");
+}
+
+:root {
+  --ink: #222a27;
+  --cinnabar: #934731;
+  --paper: #faf6ec;
+  --margin: 7.6vw;
+  --song: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --script: Brush, "Kaiti SC", KaiTi, var(--song);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Garamond, Georgia, var(--song);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ul,
+figure,
+blockquote {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 5px;
+}
+::selection {
+  background: #bb574839;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(100svh, 31rem, 50vw);
+  padding: 6rem var(--margin);
+  overflow: hidden;
+}
+main::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("paper.svg");
+  opacity: 0.155;
+  mix-blend-mode: multiply;
+}
+header {
+  position: absolute;
+  top: 4.4%;
+  right: 6.6vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.languages {
+  display: flex;
+  align-items: center;
+  font-family: Garamond, var(--song);
+  font-size: clamp(1rem, 1.13vw, 1.25rem);
+}
+.languages button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.55em;
+  letter-spacing: 0.06em;
+  transition: color 0.25s;
+}
+.languages button:lang(zh-CN) {
+  font: 500 0.94em var(--song);
+}
+.languages span {
+  width: 1px;
+  height: 0.84em;
+  background: #867e6b94;
+}
+.languages button:is([aria-pressed="true"], :hover) {
+  color: var(--cinnabar);
+}
+
+/* The lettering and the painting share a single sheet of paper. */
+.profile {
+  width: fit-content;
+}
+h1 {
+  font:
+    500 7.05vw/1.04 Cormorant,
+    "Baskerville",
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.043em;
+  margin-left: -0.034em;
+}
+.bio {
+  color: #434841;
+  margin-top: clamp(1rem, 1.55vw, 2.2rem);
+  font-size: max(1.2rem, 1.68vw);
+  line-height: 1.42;
+}
+.topics {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 4.2vw;
+  margin-top: clamp(2.8rem, 5.1vw, 9rem);
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  font:
+    600 max(0.875rem, 0.99vw)/1.4 "Avenir Next",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cinnabar);
+}
+h2::before {
+  content: "";
+  width: 1.7em;
+  height: 1px;
+  background: currentColor;
+}
+ul {
+  padding: 0;
+  margin-top: 0.6em;
+  font-size: max(1.22rem, 1.74vw);
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+  list-style: none;
+}
+.profile:lang(zh-CN) {
+  font-family: var(--song);
+}
+.bio:lang(zh-CN) {
+  font-size: max(1.1rem, 1.4vw);
+  line-height: 1.7;
+  letter-spacing: 0.09em;
+}
+.topics:lang(zh-CN) {
+  gap: 8vw;
+}
+h2:lang(zh-CN) {
+  font: 600 max(1rem, 1.14vw)/1.3 var(--song);
+}
+ul:lang(zh-CN) {
+  font-size: max(1.15rem, 1.5vw);
+  line-height: 1.86;
+  letter-spacing: 0.06em;
+}
+
+/* The inscription sits on the paper beside the painting. */
+.album {
+  position: absolute;
+  top: 50%;
+  right: 6.8vw;
+  transform: translateY(-50%);
+  width: 37.8vw;
+  aspect-ratio: 1;
+}
+.turn {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  touch-action: pan-y pinch-zoom;
+}
+.turn:focus-visible {
+  outline: 1px solid #565f55;
+  outline-offset: 7px;
+}
+figure {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 1.1s ease-in-out,
+    visibility 1.1s;
+}
+figure[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  user-select: none;
+}
+
+figcaption {
+  position: absolute;
+  top: 1%;
+  right: 102%;
+  color: #626861;
+  font: max(1.18rem, 1.7vw)/1.55 var(--script);
+  pointer-events: auto;
+  cursor: text;
+  transition: opacity 0.55s ease 0.45s;
+}
+figure[aria-hidden="true"] figcaption {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+blockquote {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  letter-spacing: 0.19em;
+}
+blockquote span {
+  position: absolute;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+@media (max-width: 1130px), (min-aspect-ratio: 19/10) {
+  :root {
+    --margin: 6vw;
+  }
+  main {
+    min-height: max(100svh, 32rem, 50vw);
+    padding-block: 5.7rem;
+  }
+  header {
+    top: 3.5%;
+  }
+  .bio {
+    font-size: max(1.05rem, 1.7vw);
+  }
+  .topics {
+    gap: 3.4vw;
+    margin-top: min(4.2vw, 7vh);
+  }
+  h2 {
+    gap: 0.6em;
+    letter-spacing: 0.1em;
+  }
+  h2::before {
+    width: 1.3em;
+  }
+  ul {
+    font-size: max(1.08rem, 1.8vw);
+    margin-top: 0.5em;
+  }
+  .album {
+    right: 5vw;
+    width: 38vw;
+  }
+  figcaption {
+    font-size: max(1.13rem, 1.7vw);
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 21/20) {
+  :root {
+    --margin: 7vw;
+  }
+  main {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+    min-height: 100svh;
+  }
+  header {
+    position: static;
+    padding: 5vw 5vw 0 var(--margin);
+  }
+  .profile {
+    margin: auto var(--margin);
+    padding-top: 6vw;
+    width: auto;
+  }
+  h1 {
+    font-size: 12vw;
+  }
+  .bio {
+    margin-top: 2.4vw;
+    font-size: max(1.1rem, 3.1vw);
+  }
+  .topics,
+  .topics:lang(zh-CN) {
+    margin-top: 6vw;
+    gap: 4vw;
+    grid-template-columns: 1.23fr 1fr;
+  }
+  h2 {
+    gap: 0.55em;
+    font-size: max(0.875rem, 1.95vw);
+    letter-spacing: 0.1em;
+  }
+  h2::before {
+    width: 1.35em;
+  }
+  ul {
+    font-size: max(1.1rem, 3.2vw);
+    line-height: 1.45;
+  }
+  .bio:lang(zh-CN),
+  ul:lang(zh-CN) {
+    font-size: max(1rem, 2.7vw);
+  }
+  h2:lang(zh-CN) {
+    font-size: max(1rem, 2.3vw);
+  }
+  .album {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 67vw;
+    margin: 10vw var(--margin) auto auto;
+    margin-bottom: max(10vw, 9svh);
+  }
+  figcaption {
+    top: 1vw;
+    right: 103%;
+    font-size: max(1.07rem, 4vw);
+  }
+}
+@media (max-width: 560px) {
+  h1 {
+    font-size: 13.65vw;
+  }
+  .bio {
+    font-size: max(1rem, 4.3vw);
+  }
+  .topics {
+    margin-top: 8vw;
+  }
+  h2 {
+    font-size: 0.875rem;
+    letter-spacing: 0.055em;
+  }
+  h2::before {
+    display: none;
+  }
+  ul {
+    font-size: max(1rem, 4vw);
+  }
+}
+@media (max-width: 374px) {
+  header {
+    padding-top: 0.25rem;
+  }
+  .profile {
+    padding-top: 0.18rem;
+  }
+  .bio {
+    text-wrap: balance;
+  }
+  .topics:lang(en) {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  ul:lang(en) {
+    margin-top: 0.28em;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+  .album {
+    margin-top: 8vw;
+  }
+  figcaption {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    transition: none !important;
+  }
+}
