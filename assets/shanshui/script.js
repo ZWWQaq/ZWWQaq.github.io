@@ -23,8 +23,10 @@ for (const control of languages.querySelectorAll("button")) {
 const paintings = document.querySelectorAll("#landscapes figure");
 let current = 0;
 function changePainting(step) {
+  paintings[current].inert = true;
   paintings[current].setAttribute("aria-hidden", "true");
   current = (current + step + paintings.length) % paintings.length;
+  paintings[current].inert = false;
   paintings[current].setAttribute("aria-hidden", "false");
 }
 
