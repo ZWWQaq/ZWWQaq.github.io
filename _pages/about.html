@@ -1,0 +1,87 @@
+---
+layout: null
+title: about
+permalink: /
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf6ec" />
+    <meta
+      name="description"
+      content="Bowen Zhang, undergraduate at Shanghai University of Finance and Economics. Research interests include deep generative models and uncertainty quantification."
+    />
+    <title>Bowen Zhang</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="assets/shanshui/bridge.webp" as="image" />
+    <link rel="stylesheet" href="assets/shanshui/style.css" />
+    <script src="assets/shanshui/script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="languages" role="group" aria-label="Language / 语言" hidden>
+          <button type="button" lang="en" aria-pressed="true" data-lang="en">EN</button>
+          <span aria-hidden="true"></span>
+          <button type="button" lang="zh-CN" aria-pressed="false" data-lang="zh-CN">中文</button>
+        </div>
+      </header>
+
+      <section class="profile" aria-labelledby="name">
+        <h1 lang="en" id="name">Bowen Zhang</h1>
+        <div class="bio">
+          <p data-zh="本科三年级">Third-year undergraduate</p>
+          <p data-zh="上海财经大学">Shanghai University of Finance and Economics</p>
+        </div>
+        <div class="topics">
+          <section>
+            <h2 data-zh="研究方向">Research interests</h2>
+            <ul>
+              <li data-zh="深度生成模型">Deep generative models</li>
+              <li data-zh="不确定性量化">Uncertainty quantification</li>
+            </ul>
+          </section>
+          <section>
+            <h2 data-zh="正在探索">Exploring</h2>
+            <ul>
+              <li data-zh="长程智能体">Long-horizon agents</li>
+              <li data-zh="决策模型">Decision models</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="album" aria-label="山水">
+        <button class="turn" type="button" aria-label="Next landscape" aria-controls="landscapes" hidden></button>
+        <div id="landscapes" lang="zh-CN" aria-live="polite" aria-atomic="true">
+          <figure id="willow" aria-hidden="false">
+            <img src="assets/shanshui/bridge.webp" alt="山峦之间，一人拄杖走过柳岸的木桥。" loading="eager" fetchpriority="high" />
+            <figcaption>
+              <blockquote>柳阴直<span>，</span><br />烟里丝丝弄碧<span>。</span></blockquote>
+            </figcaption>
+          </figure>
+          <figure id="fireflies" aria-hidden="true">
+            <img src="assets/shanshui/summer.webp" alt="水草接连成片，林木间隐约露出几间茅屋，河道里一叶小舟。" loading="eager" fetchpriority="low" />
+            <figcaption>
+              <blockquote>碧痕初化池塘草<span>，</span><br />荧荧野光相趁<span>。</span></blockquote>
+            </figcaption>
+          </figure>
+          <figure id="plum" aria-hidden="true">
+            <img
+              src="assets/shanshui/plum-branch.webp"
+              alt="苍松下伸出一枝淡粉色的梅花，后面隐约可见浅青竹叶。"
+              loading="eager"
+              fetchpriority="low"
+            />
+            <figcaption>
+              <blockquote>竹外疏花<span>，</span><br />香冷入瑶席<span>。</span></blockquote>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
