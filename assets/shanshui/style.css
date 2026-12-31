@@ -269,10 +269,10 @@ figcaption span {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.75rem, 2.8vw, 3rem);
+  gap: clamp(0.75rem, 1.65vw, 1.65rem);
   white-space: nowrap;
-  color: #38443c;
-  font: 400 clamp(1.8rem, 2.62vw, 3.2rem)/1.4 var(--script);
+  color: #586158;
+  font: 400 clamp(1.25rem, 1.55vw, 1.5rem)/1.4 var(--script);
   letter-spacing: 0.12em;
 }
 .poem h2::before,
@@ -280,34 +280,34 @@ figcaption span {
   display: block;
   content: "";
   height: 1px;
-  width: clamp(1.2rem, 11vw, 12rem);
-  background: linear-gradient(to right, transparent, #94805b85);
+  width: clamp(1.25rem, 6vw, 6rem);
+  background: linear-gradient(to right, transparent, #94805b50);
 }
 .poem h2::after {
   transform: scaleX(-1);
 }
 .poet {
-  margin-top: 0.7em;
-  font-size: clamp(0.91rem, 1.1vw, 1.19rem);
-  letter-spacing: 0.17em;
-  color: var(--cinnabar);
+  margin-top: 0.55em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: #716c60;
 }
 .poet span {
   margin-left: 1em;
 }
 .stanzas {
-  margin: clamp(2.5rem, 4.2vw, 5rem) auto 0;
+  margin: clamp(2rem, 2.85vw, 3rem) auto 0;
   display: flex;
   align-items: flex-start;
-  gap: 1.9em;
+  gap: 1.65em;
   width: max-content;
   writing-mode: vertical-rl;
   flex-direction: column;
-  font-size: clamp(1.13rem, 1.56vw, 1.75rem);
-  letter-spacing: 0.135em;
-  line-height: 2.35;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  letter-spacing: 0.1em;
+  line-height: 2.2;
   text-align: start;
-  color: #404a42;
+  color: #596159;
 }
 .stanzas span {
   white-space: nowrap;
@@ -461,21 +461,17 @@ figcaption span {
   .album {
     margin-top: 8vw;
   }
-  .poem h2 {
-    font-size: 1.65rem;
-  }
 }
 @media (max-width: 560px) {
   .stanzas {
     writing-mode: horizontal-tb;
     align-items: center;
     text-align: center;
-    margin-top: 2rem;
+    margin-top: 1.6rem;
     max-width: 100%;
-    font-size: clamp(1rem, 4.35vw, 1.25rem);
-    letter-spacing: 0.07em;
-    line-height: 2.22;
-    gap: 1.35em;
+    letter-spacing: 0.05em;
+    line-height: 1.95;
+    gap: 1.15em;
   }
   .stanzas span {
     white-space: normal;
